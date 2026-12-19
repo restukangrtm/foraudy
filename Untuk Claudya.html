@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Untuk Claudya</title>
+<meta name="claude:search" content="Halaman romantis interaktif untuk menyatakan perasaan kepada seseorang bernama Claudya. Ada pesan pembuka, pertanyaan &quot;mau jadi pacarku?&quot; dengan tombol Tidak yang selalu kabur, lalu hujan hati saat dijawab Mau. Mirip kartu ungkapan cinta atau halaman nembak online.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff0f3;--bg2:#ffd3de;--ink:#4a1330;--soft:#8a4a68;--rose:#e8346b;--rose-ink:#fff;--card:#ffffffcc;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#240b27;--bg2:#4a1240;--ink:#ffe9ef;--soft:#e2a9c0;--rose:#ff5c8a;--rose-ink:#2a0a1c;--card:#ffffff14}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#240b27;--bg2:#4a1240;--ink:#ffe9ef;--soft:#e2a9c0;--rose:#ff5c8a;--rose-ink:#2a0a1c;--card:#ffffff14}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font-family:Nunito,system-ui,sans-serif;color:var(--ink);background:radial-gradient(120% 90% at 50% 0%,var(--bg2),var(--bg) 70%);background-color:var(--bg);overflow:hidden}
+main{height:100%;display:grid;place-items:center;padding:24px;position:relative;z-index:2}
+.card{width:min(100%,440px);background:var(--card);backdrop-filter:blur(10px);border-radius:28px;padding:36px 28px;text-align:center;box-shadow:0 20px 60px #e8346b30}
+.scene{display:none}.scene.on{display:block;animation:in .5s ease}
+@keyframes in{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+h1{font-family:Caveat,cursive;font-size:clamp(44px,12vw,64px);line-height:1.05;margin:0 0 14px;font-weight:700}
+p{font-size:18px;line-height:1.6;margin:0 0 22px;color:var(--soft)}
+.heart{font-size:56px;display:inline-block;animation:beat 1.2s infinite}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.2)}30%{transform:scale(1)}45%{transform:scale(1.15)}}
+button{font:700 18px Nunito,sans-serif;border:0;border-radius:999px;padding:14px 30px;cursor:pointer;color:var(--rose-ink);background:var(--rose);transition:transform .15s}
+button:active{transform:scale(.95)}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.row{display:flex;gap:16px;justify-content:center;align-items:center;min-height:120px;flex-wrap:wrap}
+#no{background:transparent;color:var(--soft);box-shadow:inset 0 0 0 2px var(--soft)}
+#no.run{position:fixed;z-index:5}
+.hearts{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.hearts span{position:absolute;top:-40px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(40deg)}}
+@media (prefers-reduced-motion:reduce){.heart,.scene.on{animation:none}}
+</style>
+</head>
+<body>
+<div class="hearts" id="hearts" aria-hidden="true"></div>
+<main>
+<div class="card">
+  <section class="scene on" id="s1">
+    <div class="heart" aria-hidden="true">💌</div>
+    <h1>Hai, Claudya</h1>
+    <p>Ada satu hal yang sudah lama ingin aku sampaikan ke kamu. Boleh aku cerita sebentar?</p>
+    <button id="go">Boleh</button>
+  </section>
+  <section class="scene" id="s2">
+    <h1>Claudya, aku suka kamu</h1>
+    <p>Suka senyummu, caramu bikin hari biasa jadi seru, dan caramu jadi dirimu sendiri. Jadi&hellip;</p>
+    <h1 style="font-size:clamp(34px,9vw,48px)">Mau jadi pacarku?</h1>
+    <div class="row"><button id="yes">Mau</button><button id="no">Tidak</button></div>
+  </section>
+  <section class="scene" id="s3">
+    <div class="heart" aria-hidden="true">💖</div>
+    <h1>Yeay! Terima kasih, Claudya</h1>
+    <p>Kamu bikin aku jadi orang paling bahagia hari ini. Aku janji akan jadi pacar yang baik buat kamu.</p>
+    <button id="more">Hujan hati lagi</button>
+  </section>
+</div>
+</main>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+function show(id){document.querySelectorAll('.scene').forEach(function(s){s.classList.remove('on')});$(id).classList.add('on')}
+function rain(n){var box=$('hearts'),e=['💖','💕','💗','❤️','💘','🌸'];
+for(var i=0;i<n;i++){var s=document.createElement('span');s.textContent=e[Math.floor(Math.random()*e.length)];
+s.style.left=Math.random()*100+'vw';s.style.fontSize=(16+Math.random()*28)+'px';
+s.style.animationDuration=(3+Math.random()*4)+'s';s.style.animationDelay=(Math.random()*2)+'s';
+box.appendChild(s);setTimeout(function(x){x.remove()},9500,s)}}
+$('go').onclick=function(){show('s2')};
+var no=$('no'),yes=$('yes'),scale=1,tries=0;
+var lines=['Tidak','Yakin?','Coba pikir lagi','Serius nih?','Jangan gitu dong','Satu kesempatan lagi'];
+function flee(e){if(e)e.preventDefault();tries++;
+no.textContent=lines[Math.min(tries,lines.length-1)];
+no.classList.add('run');
+var w=window.innerWidth-no.offsetWidth-24,h=window.innerHeight-no.offsetHeight-24;
+no.style.left=Math.max(12,Math.random()*w)+'px';no.style.top=Math.max(12,Math.random()*h)+'px';
+scale=Math.min(scale+.12,2);yes.style.transform='scale('+scale+')'}
+no.addEventListener('mouseenter',flee);no.addEventListener('touchstart',flee,{passive:false});no.addEventListener('click',flee);
+yes.onclick=function(){show('s3');no.style.display='none';rain(60)};
+$('more').onclick=function(){rain(60)};
+})();
+</script>
+</body>
+</html>
